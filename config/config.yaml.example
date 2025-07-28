@@ -1,0 +1,19 @@
+# Configuration file for Say-What LLM API Client
+# Copy this file to config.yaml and update with your API keys
+
+providers:
+  openai:
+    url: https://api.openai.com/v1/chat/completions
+    api_key: ${OPENAI_API_KEY}  # Set environment variable or replace with actual key
+  anthropic:
+    url: https://api.anthropic.com/v1/complete
+    api_key: ${ANTHROPIC_API_KEY}  # Set environment variable or replace with actual key
+  nvidia:
+    url: https://integrate.api.nvidia.com/v1
+    api_key: ${NVIDIA_API_KEY}  # Set environment variable or replace with actual key
+
+defaults:
+  max_tokens: 4096
+  temperature: 0.5
+  role: system
+  prompt_directory: ./prompts/examples
