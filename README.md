@@ -104,21 +104,74 @@ defaults:
 }
 ```
 
-## Project Structure
+## Repository Structure
 
 ```
 say-what/
-├── src/say_what/           # Main package
-│   ├── cli.py             # CLI interface
-│   ├── providers/         # Provider implementations
-│   ├── config/           # Configuration management
-│   └── utils/            # Utilities
-├── config/               # Configuration files
-├── prompts/examples/     # Example prompt files
-├── tests/               # Test files
-├── pyproject.toml       # Project configuration
-└── requirements.txt     # Dependencies
+├── src/say_what/              # Main package source code
+│   ├── __init__.py           # Package initialization
+│   ├── cli.py                # Main CLI interface and application entry point
+│   ├── config/               # Configuration management system
+│   │   ├── __init__.py      # Config package initialization
+│   │   └── loader.py        # YAML/JSON config loading with env var expansion
+│   ├── providers/            # LLM provider implementations
+│   │   ├── __init__.py      # Providers package initialization
+│   │   ├── base.py          # Abstract base class for all providers
+│   │   ├── nvidia.py        # NVIDIA NIM API provider (OpenAI SDK)
+│   │   └── openai_provider.py # OpenAI and Anthropic HTTP providers
+│   └── utils/               # Shared utilities
+│       ├── __init__.py      # Utils package initialization
+│       └── http.py          # HTTP session management with retry logic
+├── config/                  # Configuration files
+│   ├── config.yaml         # Active configuration (git-ignored)
+│   └── config.yaml.example # Configuration template
+├── prompts/                 # Prompt file storage
+│   └── examples/           # Example prompt files
+│       ├── ai-joke.json    # Sample joke prompt
+│       └── hello-world.json # Simple hello world prompt
+├── tests/                   # Test suite
+│   ├── __init__.py         # Tests package initialization
+│   └── test_config.py      # Configuration loading tests
+├── legacy/                  # Original implementation (reference only)
+│   ├── say-what.py         # Monolithic original script
+│   ├── nv.py              # Legacy NVIDIA client (OpenAI SDK)
+│   ├── nv2.py             # Legacy NVIDIA client (LiteLLM)
+│   ├── nv3.py             # Legacy NVIDIA client (LiteLLM variant)
+│   └── README.md          # Legacy documentation
+├── list_models.py           # Utility to list provider models
+├── pyproject.toml          # Project configuration and dependencies
+├── requirements.txt        # Core dependencies (legacy)
+├── requirements-dev.txt    # Development dependencies (legacy)
+└── CLAUDE.md              # AI assistant project guidance
 ```
+
+### Directory Purposes
+
+**`src/say_what/`** - Core application package following Python best practices
+- Modular architecture with separate concerns for CLI, config, providers, and utilities
+- Entry point defined in `pyproject.toml` pointing to `cli.py:main`
+
+**`config/`** - Configuration management
+- Template and active configuration files
+- Supports environment variable substitution using `${VAR_NAME}` syntax
+
+**`prompts/`** - Structured prompt storage
+- JSON files containing prompt text and parameters
+- Organized with examples subdirectory for sample prompts
+
+**`tests/`** - Test suite using pytest
+- Unit tests for configuration loading and provider functionality
+- Follows standard Python testing conventions
+
+**`legacy/`** - Original implementation files
+- Preserved for reference and migration assistance
+- Contains the original monolithic script and experimental clients
+- Not used by the current packaged implementation
+
+**Root level tools**
+- `list_models.py` - Standalone utility for querying available models from providers
+- `pyproject.toml` - Modern Python packaging configuration
+- `CLAUDE.md` - Project documentation for AI assistants
 
 ## Development
 
@@ -126,10 +179,7 @@ say-what/
 
 ```bash
 # Install development dependencies
-pip install -r requirements-dev.txt
-
-# Install pre-commit hooks
-pre-commit install
+pip install -e ".[dev]"
 ```
 
 ### Code Quality

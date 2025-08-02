@@ -16,4 +16,4 @@ defaults:
   max_tokens: 4096
   temperature: 0.5
   role: system
-  prompt_directory: ./prompts/examples
+  prompt_directory: ./prompts
